@@ -8,30 +8,41 @@ const userSchema = new mongoose.Schema(
       trim: true,
       required: true,
     },
-    email: {
+
+    firstName: {
       type: String,
       trim: true,
-      required: true,
-      lowercase: true,
-      unique: true,
     },
-    name: {
+    lastName: {
       type: String,
       trim: true,
-      required: true,
     },
-    password: {
+    nationalId: {
       type: String,
-      required: true,
-      select: false,
-      minLength: 8,
+      trim: true,
+    },
+    birthday: {
+      type: Date,
+    },
+    sex: {
+      type: String,
+      enum: ["male", "female", "other"],
+      default: "other",
+    },
+    city: {
+      type: String,
+      trim: true,
     },
     role: {
       type: String,
       enum: ["patient", "admin", "doctor"],
       default: "patient",
     },
-    isVerified: {
+    isPhoneVerified: {
+      type: Boolean,
+      default: false,
+    },
+    isProfileComplete: {
       type: Boolean,
       default: false,
     },
