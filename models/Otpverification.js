@@ -1,4 +1,3 @@
-
 import mongoose from "mongoose";
 
 const otpSchema = new mongoose.Schema(
@@ -12,7 +11,6 @@ const otpSchema = new mongoose.Schema(
     code: {
       type: String,
       required: true,
-      select: false,
     },
 
     expiresAt: {
@@ -20,29 +18,13 @@ const otpSchema = new mongoose.Schema(
       required: true,
       index: { expires: 0 },
     },
-
-    purpose: {
-      type: String,
-      enum: ["register", "reset-password"],
-      required: true,
-    },
-
-    attempts: {
-      type: Number,
-      default: 0,
-      min: 0,
-    },
   },
   {
     timestamps: true,
   },
 );
 
-
-otpSchema.index(
-  { phone: 1, purpose: 1 },
-  { unique: true },
-);
+otpSchema.index({ createdAt: 1 }, { expireAfterSeconds: 120 });
 
 export default mongoose.models.OtpVerification ||
   mongoose.model("OtpVerification", otpSchema);
